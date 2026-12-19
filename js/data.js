@@ -1,4 +1,4 @@
-/* O'Smash Montereau — données de la carte.
+/* O'Smash Montereau, données de la carte.
    Prix relevés sur la carte de livraison (déc. 2026) : à confirmer en restaurant. */
 
 const IMG = (id, w = 800) =>
@@ -44,21 +44,20 @@ const MENU = [
   {
     id: "burgers",
     title: "Smash burgers",
-    kicker: "Écrasés sur la plancha",
-    intro:
-      "Steaks frais écrasés à la minute sur la plancha brûlante pour une croûte caramélisée, servis dans un pain à la fécule de pomme de terre. Tous existent en menu : + 1 accompagnement + 1 boisson.",
+        intro:
+      "Steaks frais écrasés sur la plancha, servis dans un pain à la fécule de pomme de terre.",
     items: [
-      { name: "Classic Smash", price: 8.4, menu: 12.0, photo: "classic", tags: ["Best-seller"],
+      { name: "Classic Smash", price: 8.4, menu: 12.0, photo: "classic", tags: [],
         desc: `${BUN}, 2 steaks, 2 cheddar, sauce smash, cornichons, salade, oignons.` },
-      { name: "Small Smash", price: 5.5, menu: 8.75, photo: "small", tags: ["Petite faim"],
+      { name: "Small Smash", price: 5.5, menu: 8.75, photo: "small", tags: [],
         desc: `${BUN}, 1 steak, 1 cheddar, sauce smash, cornichons, salade, oignons.` },
       { name: "Tasty Smash", price: 9.5, menu: 12.5, photo: "tasty", tags: [],
         desc: `${BUN}, 2 steaks, 2 cheddar, bacon de bœuf fumé, sauce poivre, salade, oignons.` },
-      { name: "Smash Honey", price: 9.0, menu: 12.5, photo: "honey", tags: ["Signature"],
+      { name: "Smash Honey", price: 9.0, menu: 12.5, photo: "honey", tags: [],
         desc: `${BUN}, 2 steaks, 2 cheddar, sauce smash, salade, chèvre et miel.` },
-      { name: "Smash Mountain", price: 9.5, menu: 12.5, photo: "mountain", tags: ["Signature"],
+      { name: "Smash Mountain", price: 9.5, menu: 12.5, photo: "mountain", tags: [],
         desc: `${BUN}, 2 steaks, 2 cheddar, galette de pomme de terre, raclette, sauce smash, salade, oignons.` },
-      { name: "Monster Smash", price: 14.5, menu: 18.0, photo: "monster", tags: ["4 steaks"],
+      { name: "Monster Smash", price: 14.5, menu: 18.0, photo: "monster", tags: [],
         desc: `${BUN}, 4 steaks, 4 cheddar, sauce smash, cornichons, salade, oignons.` },
       { name: "Smash Mexico", price: 12.0, menu: 12.0, photo: "mexico", tags: ["Spicy"], menuSame: true,
         desc: `${BUN}, double steak frais 140 g, cheese, jalapeños, oignons, salade, sauce spicy.` },
@@ -75,8 +74,7 @@ const MENU = [
   {
     id: "tacos",
     title: "Smash tacos",
-    kicker: "Le smash dans une galette",
-    intro: "Galette de blé grillée, steak frais de 70 g écrasé directement dessus.",
+        intro: "Galette de blé et steak frais de 70 g écrasé sur la plancha.",
     items: [
       { name: "Classic Tacos", price: 7.0, photo: "tacosClassic", tags: [],
         desc: "Galette de blé, steak frais 70 g, cheese, cornichons, oignons, salade, sauce smash." },
@@ -84,15 +82,14 @@ const MENU = [
         desc: "Galette de blé, steak frais 70 g, cheese, jalapeños, oignons, salade, sauce algérienne." },
       { name: "Honey Tacos", price: 8.0, photo: "tacosHoney", tags: [],
         desc: "Galette de blé, steak frais 70 g, cheese, chèvre, miel, oignons, salade, sauce smash." },
-      { name: "Crispy Tasty Tacos", price: 8.0, photo: "tacosCrispy", tags: ["Best-seller"],
+      { name: "Crispy Tasty Tacos", price: 8.0, photo: "tacosCrispy", tags: [],
         desc: "Galette de blé, steak frais 70 g, cheese, bacon, oignons frits, oignons, salade, sauce smash." },
     ],
   },
   {
     id: "texmex",
     title: "Tex-Mex",
-    kicker: "À partager (ou pas)",
-    intro: "Nombre de pièces au choix au comptoir. Prix à partir de.",
+        intro: "Nombre de pièces au choix au comptoir. Prix à partir de.",
     items: [
       { name: "Hot Tenders", price: 4.2, from: true, photo: "tenders", tags: ["Poulet"],
         desc: "Aiguillettes de poulet panées et croustillantes." },
@@ -107,8 +104,7 @@ const MENU = [
   {
     id: "hotdogs",
     title: "Hot-dogs",
-    kicker: "Saucisse de bœuf",
-    intro: "",
+        intro: "Saucisse de bœuf et cheddar dans tous les hot-dogs.",
     items: [
       { name: "Hot-dog Classic", price: 4.5, photo: "hotdogClassic", tags: [],
         desc: "Saucisse de bœuf, cheddar, moutarde, ketchup." },
@@ -121,10 +117,9 @@ const MENU = [
   {
     id: "frites",
     title: "Frites",
-    kicker: "L'accompagnement",
-    intro: "",
+        intro: "",
     items: [
-      { name: "Frites", price: 2.4, photo: "fries", tags: ["Best-seller"],
+      { name: "Frites", price: 2.4, photo: "fries", tags: [],
         desc: "Frites relevées d'un peu de paprika et de sel." },
       { name: "Frites de patate douce", price: 3.0, photo: "sweetFries", tags: [],
         desc: "Dorées, croustillantes dehors et fondantes dedans." },
@@ -133,8 +128,7 @@ const MENU = [
   {
     id: "desserts",
     title: "Desserts",
-    kicker: "Pour finir",
-    intro: "",
+        intro: "",
     items: [
       { name: "Fondant au chocolat", price: 4.0, photo: "fondant", tags: [],
         desc: "Servi avec son pot de crème anglaise." },
@@ -145,8 +139,7 @@ const MENU = [
   {
     id: "boissons",
     title: "Boissons",
-    kicker: "Bien fraîches",
-    intro: "",
+        intro: "",
     photoBanner: "drinks",
     list: [
       ["Coca-Cola", 2.0], ["Coca-Cola Zéro", 2.0], ["Coca-Cola Cherry", 2.0],

@@ -3,14 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>La carte · O'Smash Montereau · Smash burgers, tacos, tex-mex</title>
+  <title>La carte d'O'Smash Montereau, burgers, tacos et tex-mex</title>
   <meta name="description" content="La carte complète d'O'Smash Montereau : smash burgers, menus, smash tacos, tex-mex, hot-dogs, frites, desserts et boissons, avec photos et prix.">
   <meta name="theme-color" content="#0e0d0c">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://images.unsplash.com">
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;0,900;1,900&family=Barlow:wght@400;500;600;700&family=Kaushan+Script&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/fonts/BarlowCondensed-900-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -40,9 +39,8 @@
   <main>
     <section class="menu-hero" aria-labelledby="carte-title">
       <div class="wrap">
-        <p class="kicker"><svg aria-hidden="true"><use href="assets/icons.svg#i-book"></use></svg>O'Smash · Montereau</p>
-        <h1 class="display" id="carte-title">La <span class="hl">carte</span></h1>
-        <p class="lead">Smash burgers au potato bun, smash tacos, tex-mex, hot-dogs de bœuf, frites et desserts. Tous nos burgers existent en menu, avec un accompagnement et une boisson.</p>
+        <h1 class="display" id="carte-title">La carte</h1>
+        <p class="lead">Smash burgers au potato bun, smash tacos, tex-mex, hot-dogs de bœuf, frites et desserts. Tous les burgers existent en menu, avec un accompagnement et une boisson.</p>
         <div class="mode-switch" role="group" aria-label="Affichage des prix des burgers">
           <button type="button" data-mode="seul" aria-pressed="true">Burger seul</button>
           <button type="button" data-mode="menu" aria-pressed="false">En menu</button>
@@ -90,7 +88,7 @@
         </a>
         <ul class="footer-links">
           <li><a href="./">Accueil</a></li>
-          <li><a href="./#infos">Horaires & accès</a></li>
+          <li><a href="./#infos">Adresse et horaires</a></li>
           <li><a href="tel:+33665986487">06 65 98 64 87</a></li>
         </ul>
         <div class="socials">
@@ -99,8 +97,8 @@
         </div>
       </div>
       <div class="footer-legal">
-        <span>© <span data-year>2026</span> O'Smash · 15 rue Jean Jaurès, 77130 Montereau-Fault-Yonne</span>
-        <span>Photos d'illustration : Unsplash</span>
+        <p>© <span data-year>2026</span> O'Smash, 15 rue Jean Jaurès, 77130 Montereau-Fault-Yonne. Aussi au 20 place Victor Hugo, 89100 Sens.</p>
+        <p>Photos d'illustration : Unsplash.</p>
       </div>
     </div>
   </footer>

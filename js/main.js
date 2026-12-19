@@ -1,4 +1,4 @@
-/* O'Smash Montereau — interactions (vanilla JS, sans dépendance) */
+/* O'Smash Montereau, interactions (vanilla JS, sans dépendance) */
 (() => {
   document.documentElement.classList.remove("no-js");
 
@@ -59,15 +59,15 @@
     const { day, min } = parisNow();
     const today = INFO.hours[day] || [];
     const slot = today.find(([o, c]) => min >= o && min < c);
-    if (slot) return { open: true, text: `Ouvert · ferme à ${hhmm(slot[1])}` };
+    if (slot) return { open: true, text: `Ouvert jusqu'à ${hhmm(slot[1])}` };
     const later = today.find(([o]) => o > min);
-    if (later) return { open: false, text: `Fermé · ouvre à ${hhmm(later[0])}` };
+    if (later) return { open: false, text: `Fermé, ouverture à ${hhmm(later[0])}` };
     for (let i = 1; i <= 7; i++) {
       const d = (day + i) % 7;
       const s = INFO.hours[d];
       if (s && s.length) {
         const name = i === 1 ? "demain" : ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"][d];
-        return { open: false, text: `Fermé · ouvre ${name} à ${hhmm(s[0][0])}` };
+        return { open: false, text: `Fermé, ouverture ${name} à ${hhmm(s[0][0])}` };
       }
     }
     return null;
@@ -90,7 +90,7 @@
       order
         .map((d) => {
           const s = INFO.hours[d];
-          const txt = s.length ? s.map(([o, c]) => `${hhmm(o)} – ${c === 1440 ? "minuit" : hhmm(c)}`).join(" · ") : "Fermé";
+          const txt = s.length ? s.map(([o, c]) => `${hhmm(o)} à ${c === 1440 ? "minuit" : hhmm(c)}`).join(", ") : "Fermé";
           return `<tr class="${d === day ? "today" : ""}"><th scope="row">${names[d]}${d === day ? ' <span class="sr-only">(aujourd\'hui)</span>' : ""}</th><td>${txt}</td></tr>`;
         })
         .join("") +
@@ -103,15 +103,15 @@
     const all = MENU.flatMap((c) => c.items || []);
     const pick = (n) => all.find((i) => i.name === n);
     const sigs = [
-      ["Smash Honey", "sig--a", "Le duo chèvre-miel qui a fait la réputation de la maison."],
-      ["Smash Mountain", "sig--b", "Galette de pomme de terre et raclette fondue sur double steak."],
-      ["Monster Smash", "sig--c", "4 steaks, 4 cheddar. Pour les grosses faims."],
+      ["Smash Honey", "sig--a", "Double steak, double cheddar, chèvre et miel."],
+      ["Smash Mountain", "sig--b", "Double steak, galette de pomme de terre et raclette."],
+      ["Monster Smash", "sig--c", "Quatre steaks et quatre tranches de cheddar."],
       ["Tasty Smash", "sig--d", ""],
     ];
     bento.innerHTML = sigs
       .map(([n, cls, line]) => {
         const it = pick(n);
-        return `<a class="sig ${cls} reveal" href="carte.html#burgers">
+        return `<a class="sig ${cls}" href="carte.html#burgers">
           <img src="${IMG(PHOTO[it.photo], 1000)}" srcset="${IMG(PHOTO[it.photo], 600)} 600w, ${IMG(PHOTO[it.photo], 1100)} 1100w" sizes="(max-width: 900px) 100vw, 50vw" alt="${esc(n)} : ${esc(it.desc)}" loading="lazy" decoding="async">
           <span class="price-tag">${euro(it.price)}</span>
           <h3>${esc(n)}</h3>
@@ -128,14 +128,13 @@
 
     const tag = (t) => {
       if (t === "Spicy") return `<span class="tag tag--spicy">${icon("i-flame")}Spicy</span>`;
-      if (t === "Best-seller") return `<span class="tag tag--best">${icon("i-star")}Best-seller</span>`;
       return `<span class="tag">${esc(t)}</span>`;
     };
 
     const priceOf = (it) => (mode === "menu" && it.menu ? it.menu : it.price);
 
     const dish = (it) => `
-      <article class="dish reveal">
+      <article class="dish">
         <div class="dish-media">
           <img src="${IMG(PHOTO[it.photo], 640)}" srcset="${IMG(PHOTO[it.photo], 420)} 420w, ${IMG(PHOTO[it.photo], 760)} 760w" sizes="(max-width: 640px) 100vw, 380px" alt="${esc(it.name)}" width="640" height="480" loading="lazy" decoding="async">
           ${it.tags && it.tags.length ? `<div class="dish-tags">${it.tags.map(tag).join("")}</div>` : ""}
@@ -154,7 +153,6 @@
       menuRoot.innerHTML = MENU.map((cat) => {
         const head = `
           <div class="menu-cat-head">
-            <p class="kicker">${icon("i-flame")}${esc(cat.kicker)}</p>
             <h2 class="display">${esc(cat.title)}</h2>
             ${cat.intro ? `<p>${esc(cat.intro)}</p>` : ""}
           </div>`;
@@ -166,7 +164,6 @@
           : `<div class="dish-grid">${cat.items.map(dish).join("")}</div>`;
         return `<section class="menu-cat" id="${cat.id}" aria-labelledby="${cat.id}-t"><div class="wrap">${head.replace('<h2 class="display">', `<h2 class="display" id="${cat.id}-t">`)}${body}</div></section>`;
       }).join("");
-      observeReveal();
     };
     render();
 
@@ -222,26 +219,6 @@
     $$(".menu-cat").forEach((s) => io.observe(s));
   }
 
-  /* ---------- Apparitions ---------- */
-  function observeReveal() {
-    const els = $$(".reveal:not(.is-in)");
-    if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      els.forEach((el) => el.classList.add("is-in"));
-      return;
-    }
-    const io = new IntersectionObserver(
-      (entries) =>
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            e.target.classList.add("is-in");
-            io.unobserve(e.target);
-          }
-        }),
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.05 }
-    );
-    els.forEach((el) => io.observe(el));
-  }
-  observeReveal();
 
   /* ---------- Année ---------- */
   $$("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
@@ -260,3 +237,38 @@ document.querySelectorAll("[data-tiktok]").forEach((btn) => {
     frame.focus();
   });
 });
+
+/* ---------- Google Maps : chargé uniquement après consentement ---------- */
+(() => {
+  const KEY = "osmash-consent-maps";
+  const box = document.getElementById("map");
+  const store = {
+    get: () => { try { return localStorage.getItem(KEY); } catch (e) { return null; } },
+    set: (v) => { try { localStorage.setItem(KEY, v); } catch (e) {} },
+    clear: () => { try { localStorage.removeItem(KEY); } catch (e) {} },
+  };
+  const loadMap = () => {
+    if (!box) return;
+    const f = document.createElement("iframe");
+    f.title = "Plan d'accès à O'Smash, 15 rue Jean Jaurès à Montereau-Fault-Yonne";
+    f.src = "https://www.google.com/maps?q=O'Smash+Restaurant+Montereau,+15+Rue+Jean+Jaur%C3%A8s,+77130+Montereau-Fault-Yonne&z=16&output=embed";
+    f.loading = "lazy";
+    f.referrerPolicy = "no-referrer-when-downgrade";
+    box.replaceChildren(f);
+  };
+  if (box) {
+    if (store.get() === "oui") loadMap();
+    const btn = box.querySelector("[data-map-accept]");
+    if (btn) btn.addEventListener("click", () => {
+      const remember = box.querySelector("[data-map-remember]");
+      if (remember && remember.checked) store.set("oui");
+      loadMap();
+    });
+  }
+  document.querySelectorAll("[data-map-reset]").forEach((b) =>
+    b.addEventListener("click", () => {
+      store.clear();
+      location.reload();
+    })
+  );
+})();
