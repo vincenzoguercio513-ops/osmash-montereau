@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>La carte · O'Smash Montereau · Smash burgers, tacos, tex-mex</title>
+  <meta name="description" content="La carte complète d'O'Smash Montereau : smash burgers, menus, smash tacos, tex-mex, hot-dogs, frites, desserts et boissons, avec photos et prix.">
+  <meta name="theme-color" content="#0e0d0c">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#menu-root">Aller à la carte</a>
+
+  <header class="site-header is-solid">
+    <div class="wrap">
+      <a class="logo" href="./" aria-label="O'Smash Montereau, accueil">
+        <img src="assets/favicon.svg" alt="" width="42" height="42">
+        <span>
+          <span class="logo-word">O'<span>Smash</span></span>
+          <span class="logo-city">Montereau</span>
+        </span>
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav" aria-label="Ouvrir le menu">
+        <svg aria-hidden="true"><use href="assets/icons.svg#i-menu"></use></svg>
+      </button>
+      <nav class="nav" id="nav" aria-label="Navigation principale">
+        <a href="./#le-smash">Le smash</a>
+        <a href="carte.html" aria-current="page">La carte</a>
+        <a href="./#avis">Avis</a>
+        <a href="./#infos">Infos</a>
+        <a class="btn" href="tel:+33665986487">
+          <svg aria-hidden="true"><use href="assets/icons.svg#i-phone"></use></svg>Commander
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="menu-hero" aria-labelledby="carte-title">
+      <div class="wrap">
+        <p class="kicker"><svg aria-hidden="true"><use href="assets/icons.svg#i-book"></use></svg>O'Smash · Montereau</p>
+        <h1 class="display" id="carte-title">La <span class="hl">carte</span></h1>
+        <p class="lead">Smash burgers au potato bun, smash tacos, tex-mex, hot-dogs de bœuf, frites et desserts. Tous nos burgers existent en menu, avec un accompagnement et une boisson.</p>
+        <div class="mode-switch" role="group" aria-label="Affichage des prix des burgers">
+          <button type="button" data-mode="seul" aria-pressed="true">Burger seul</button>
+          <button type="button" data-mode="menu" aria-pressed="false">En menu</button>
+        </div>
+        <span class="mode-hint" id="mode-live" aria-live="polite">Prix affichés à l'unité.</span>
+      </div>
+    </section>
+
+    <nav class="cat-nav" aria-label="Catégories de la carte">
+      <ul class="wrap">
+        <li><a href="#burgers">Smash burgers</a></li>
+        <li><a href="#tacos">Smash tacos</a></li>
+        <li><a href="#texmex">Tex-Mex</a></li>
+        <li><a href="#hotdogs">Hot-dogs</a></li>
+        <li><a href="#frites">Frites</a></li>
+        <li><a href="#desserts">Desserts</a></li>
+        <li><a href="#boissons">Boissons</a></li>
+      </ul>
+    </nav>
+
+    <div id="menu-root">
+      <noscript>
+        <div class="wrap" style="padding:3rem 0">
+          <p>Activez JavaScript pour afficher la carte illustrée, ou appelez-nous au <a href="tel:+33665986487">06 65 98 64 87</a>.</p>
+        </div>
+      </noscript>
+    </div>
+
+    <div class="wrap">
+      <div class="menu-note">
+        <p>Prix indicatifs, susceptibles d'évoluer. Photos non contractuelles. Une allergie ou une question sur un plat ? Demandez à l'équipe au comptoir ou par téléphone.</p>
+        <a class="btn" href="tel:+33665986487">
+          <svg aria-hidden="true"><use href="assets/icons.svg#i-phone"></use></svg>06 65 98 64 87
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <a class="logo" href="./" aria-label="O'Smash Montereau, accueil">
+          <img src="assets/favicon.svg" alt="" width="42" height="42">
+          <span><span class="logo-word" style="color:var(--bone)">O'<span>Smash</span></span><span class="logo-city">Montereau</span></span>
+        </a>
+        <ul class="footer-links">
+          <li><a href="./">Accueil</a></li>
+          <li><a href="./#infos">Horaires & accès</a></li>
+          <li><a href="tel:+33665986487">06 65 98 64 87</a></li>
+        </ul>
+        <div class="socials">
+          <a href="https://www.instagram.com/osmash.montereau/" target="_blank" rel="noopener" aria-label="Instagram O'Smash Montereau"><svg aria-hidden="true"><use href="assets/icons.svg#i-instagram"></use></svg></a>
+          <a href="https://www.tiktok.com/@osmash.restaurant" target="_blank" rel="noopener" aria-label="TikTok O'Smash"><svg aria-hidden="true"><use href="assets/icons.svg#i-tiktok"></use></svg></a>
+        </div>
+      </div>
+      <div class="footer-legal">
+        <span>© <span data-year>2026</span> O'Smash · 15 rue Jean Jaurès, 77130 Montereau-Fault-Yonne</span>
+        <span>Photos d'illustration : Unsplash</span>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="mobile-bar" aria-label="Actions rapides">
+    <a href="./"><svg aria-hidden="true"><use href="assets/icons.svg#i-utensils"></use></svg>Accueil</a>
+    <a class="primary" href="tel:+33665986487"><svg aria-hidden="true"><use href="assets/icons.svg#i-phone"></use></svg>Commander</a>
+    <a href="./#infos"><svg aria-hidden="true"><use href="assets/icons.svg#i-pin"></use></svg>Accès</a>
+  </nav>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
