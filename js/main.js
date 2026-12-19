@@ -97,75 +97,11 @@
       `</tbody>`;
   }
 
-  /* ---------- Signatures (accueil) ---------- */
-  const bento = $("#signatures");
-  if (bento && typeof MENU !== "undefined") {
-    const all = MENU.flatMap((c) => c.items || []);
-    const pick = (n) => all.find((i) => i.name === n);
-    const sigs = [
-      ["Smash Honey", "sig--a", "Double steak, double cheddar, chèvre et miel."],
-      ["Smash Mountain", "sig--b", "Double steak, galette de pomme de terre et raclette."],
-      ["Monster Smash", "sig--c", "Quatre steaks et quatre tranches de cheddar."],
-      ["Tasty Smash", "sig--d", ""],
-    ];
-    bento.innerHTML = sigs
-      .map(([n, cls, line]) => {
-        const it = pick(n);
-        return `<a class="sig ${cls}" href="carte.html#burgers">
-          <img src="${IMG(PHOTO[it.photo], 1000)}" srcset="${IMG(PHOTO[it.photo], 600)} 600w, ${IMG(PHOTO[it.photo], 1100)} 1100w" sizes="(max-width: 900px) 100vw, 50vw" alt="${esc(n)} : ${esc(it.desc)}" loading="lazy" decoding="async">
-          <span class="price-tag">${euro(it.price)}</span>
-          <h3>${esc(n)}</h3>
-          ${line ? `<p>${esc(line)}</p>` : ""}
-        </a>`;
-      })
-      .join("");
-  }
-
-  /* ---------- Page carte ---------- */
+  /* ---------- Page carte : le HTML est généré par build.py, le script gère seulement les prix ---------- */
   const menuRoot = $("#menu-root");
   if (menuRoot && typeof MENU !== "undefined") {
     let mode = "seul";
-
-    const tag = (t) => {
-      if (t === "Spicy") return `<span class="tag tag--spicy">${icon("i-flame")}Spicy</span>`;
-      return `<span class="tag">${esc(t)}</span>`;
-    };
-
     const priceOf = (it) => (mode === "menu" && it.menu ? it.menu : it.price);
-
-    const dish = (it) => `
-      <article class="dish">
-        <div class="dish-media">
-          <img src="${IMG(PHOTO[it.photo], 640)}" srcset="${IMG(PHOTO[it.photo], 420)} 420w, ${IMG(PHOTO[it.photo], 760)} 760w" sizes="(max-width: 640px) 100vw, 380px" alt="${esc(it.name)}" width="640" height="480" loading="lazy" decoding="async">
-          ${it.tags && it.tags.length ? `<div class="dish-tags">${it.tags.map(tag).join("")}</div>` : ""}
-        </div>
-        <div class="dish-body">
-          <div class="dish-top">
-            <h3>${esc(it.name)}</h3>
-            <span class="price-tag" data-price>${it.from ? '<span class="price-from">dès</span>' : ""}${euro(priceOf(it))}</span>
-          </div>
-          <p>${esc(it.desc)}</p>
-          ${it.menu ? `<div class="dish-foot" data-foot>${mode === "menu" ? `Seul : ${euro(it.price)}` : it.menuSame ? "Menu au même prix" : `En menu : ${euro(it.menu)}`}</div>` : ""}
-        </div>
-      </article>`;
-
-    const render = () => {
-      menuRoot.innerHTML = MENU.map((cat) => {
-        const head = `
-          <div class="menu-cat-head">
-            <h2 class="display">${esc(cat.title)}</h2>
-            ${cat.intro ? `<p>${esc(cat.intro)}</p>` : ""}
-          </div>`;
-        const body = cat.list
-          ? `<div class="drinks">
-              <div class="drinks-photo"><img src="${IMG(PHOTO[cat.photoBanner], 900)}" alt="Canettes de sodas bien fraîches" loading="lazy" decoding="async"></div>
-              <ul class="drinks-list">${cat.list.map(([n, p]) => `<li><span class="n">${esc(n)}</span><span class="p">${euro(p)}</span></li>`).join("")}</ul>
-            </div>`
-          : `<div class="dish-grid">${cat.items.map(dish).join("")}</div>`;
-        return `<section class="menu-cat" id="${cat.id}" aria-labelledby="${cat.id}-t"><div class="wrap">${head.replace('<h2 class="display">', `<h2 class="display" id="${cat.id}-t">`)}${body}</div></section>`;
-      }).join("");
-    };
-    render();
 
     $$(".mode-switch button").forEach((b) =>
       b.addEventListener("click", () => {
@@ -183,7 +119,7 @@
       })
     );
 
-    // Lien direct (ex. carte.html#burgers) : la carte est rendue en JS, on rejoue l'ancre
+    // Lien direct (ex. carte.html#burgers) : on rejoue l'ancre une fois les polices chargées
     if (location.hash) {
       const target = document.getElementById(location.hash.slice(1));
       const jump = () => target && target.scrollIntoView({ behavior: "instant" });

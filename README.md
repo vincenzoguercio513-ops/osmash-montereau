@@ -4,7 +4,7 @@ Site statique (HTML/CSS/JS sans dépendance) du restaurant **O'Smash**, smash bu
 
 - `index.html` : accueil (technique du smash, signatures, formule menu, avis, horaires, accès)
 - `carte.html` : carte complète illustrée, avec bascule des prix « burger seul / en menu »
-- `js/data.js` : **toute la carte, les prix et les horaires** sont ici. Modifier ce fichier suffit pour mettre la carte à jour.
+- `data/carte.json` : **toute la carte, les prix et les horaires**. Après modification, lancer `python build.py` puis pousser.
 
 ## Déploiement
 
