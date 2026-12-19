@@ -263,11 +263,6 @@ h2.display {
   gap: 0.6rem;
   text-decoration: none;
 }
-.logo svg {
-  width: 42px;
-  height: 42px;
-  flex: none;
-}
 .logo-word {
   font-family: var(--font-display);
   font-weight: 900;
@@ -1653,3 +1648,284 @@ h2.display {
 
 /* Recadrages photo */
 .sig--b img { object-position: center 75%; }
+
+/* ============================================================
+   Logo de la marque : « O'SMASH » italique + « Restaurant » script rouge
+   ============================================================ */
+:root {
+  --brand-red: #e8333a;
+  --font-script: "Kaushan Script", "Brush Script MT", cursive;
+}
+.logo {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  padding-bottom: 10px;
+  line-height: 1;
+}
+.logo-mark {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 900;
+  font-size: 2.05rem;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  color: #fff;
+  line-height: 0.9;
+}
+.logo-script {
+  font-family: var(--font-script);
+  color: var(--brand-red);
+  font-size: 1.15rem;
+  line-height: 1;
+  margin: -6px 0 0 34px;
+  transform: rotate(-4deg);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.6);
+}
+.site-footer .logo-mark {
+  font-size: 2.6rem;
+}
+.site-footer .logo-script {
+  font-size: 1.45rem;
+  margin-left: 44px;
+}
+
+/* Petites touches de la marque */
+.script {
+  font-family: var(--font-script);
+  color: var(--brand-red);
+  text-transform: none;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+/* ============================================================
+   Ardoise « Burger du mois »
+   ============================================================ */
+.board {
+  margin-top: var(--space-6);
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: var(--space-6);
+  align-items: center;
+  padding: var(--space-8);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(120% 140% at 0% 0%, rgba(255, 255, 255, 0.07), transparent 60%),
+    #151515;
+  border: 10px solid #5a3b22;
+  box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.7), var(--shadow);
+}
+.board .board-badge {
+  font-family: var(--font-script);
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  line-height: 1;
+  color: #fff;
+  transform: rotate(-5deg);
+  white-space: nowrap;
+}
+.board .board-badge small {
+  display: inline-block;
+  margin-left: 0.4rem;
+  padding: 0.1rem 0.6rem;
+  font-size: 0.45em;
+  color: #fff;
+  border: 2px solid #fff;
+  border-radius: 999px;
+  transform: rotate(8deg);
+  vertical-align: middle;
+}
+.board p {
+  margin: 0;
+  color: #e6e1da;
+  font-size: 1.08rem;
+  max-width: 60ch;
+}
+.board p strong {
+  color: #fff;
+}
+@media (max-width: 760px) {
+  .board {
+    grid-template-columns: 1fr;
+    padding: var(--space-6);
+  }
+}
+
+/* ============================================================
+   Section TikTok
+   ============================================================ */
+.tiktok {
+  background:
+    radial-gradient(40% 60% at 10% 20%, rgba(232, 51, 58, 0.18), transparent 70%),
+    radial-gradient(40% 60% at 90% 80%, rgba(37, 244, 238, 0.1), transparent 70%),
+    var(--ink);
+}
+.tt-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-6);
+}
+.tt-card {
+  margin: 0;
+}
+.tt-frame {
+  position: relative;
+  aspect-ratio: 9 / 16;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: #000;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+.tt-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.tt-play {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  border: 0;
+  padding: var(--space-6);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  text-align: left;
+  color: #fff;
+  background: #000;
+  isolation: isolate;
+}
+.tt-play img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+  opacity: 0.75;
+  transition: transform 0.6s var(--ease-out), opacity 0.3s;
+}
+.tt-play::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.1) 30%, rgba(0, 0, 0, 0.9));
+}
+.tt-play:hover img {
+  transform: scale(1.04);
+  opacity: 0.9;
+}
+.tt-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 76px;
+  height: 76px;
+  margin: -38px 0 0 -38px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.95);
+  color: #000;
+  box-shadow: 0 0 0 8px rgba(255, 255, 255, 0.18);
+  transition: transform 0.2s var(--ease-out);
+}
+.tt-icon svg {
+  width: 30px;
+  height: 30px;
+  margin-left: 4px;
+}
+.tt-play:hover .tt-icon {
+  transform: scale(1.08);
+}
+.tt-handle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 700;
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+.tt-handle svg {
+  width: 16px;
+  height: 16px;
+}
+.tt-title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.9rem;
+  line-height: 0.95;
+  text-transform: uppercase;
+  margin-top: 0.35rem;
+}
+.tt-views {
+  margin-top: 0.4rem;
+  font-size: 0.85rem;
+  color: #d9d2c8;
+  font-weight: 600;
+}
+.tt-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-8);
+  align-items: center;
+  justify-content: space-between;
+  margin-top: var(--space-8);
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+.tt-foot p {
+  margin: 0;
+  max-width: 60ch;
+}
+@media (max-width: 900px) {
+  .tt-grid {
+    grid-template-columns: repeat(3, 78%);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: var(--space-4);
+    scrollbar-width: thin;
+  }
+  .tt-card {
+    scroll-snap-align: center;
+  }
+}
+@media (min-width: 560px) and (max-width: 900px) {
+  .tt-grid {
+    grid-template-columns: repeat(3, 46%);
+  }
+}
+
+/* Deuxième adresse */
+.also {
+  margin-top: var(--space-6);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-6) var(--space-8);
+  border-radius: var(--radius-lg);
+  background: var(--ink);
+  color: var(--bone);
+}
+.also p {
+  margin: 0;
+  font-size: 1.1rem;
+}
+.also .script {
+  font-size: 1.7rem;
+  margin-right: 0.4rem;
+}
+.also a {
+  color: var(--cheddar);
+  font-weight: 700;
+}

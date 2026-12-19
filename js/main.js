@@ -246,3 +246,17 @@
   /* ---------- Année ---------- */
   $$("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
 })();
+
+/* ---------- Vidéos TikTok : lecteur officiel chargé seulement au clic ---------- */
+document.querySelectorAll("[data-tiktok]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const id = btn.dataset.tiktok;
+    const frame = document.createElement("iframe");
+    frame.src = `https://www.tiktok.com/player/v1/${id}?autoplay=1&music_info=1&description=1&rel=0`;
+    frame.title = btn.getAttribute("aria-label").replace("Lire la vidéo", "Vidéo");
+    frame.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture; clipboard-write";
+    frame.allowFullscreen = true;
+    btn.replaceWith(frame);
+    frame.focus();
+  });
+});

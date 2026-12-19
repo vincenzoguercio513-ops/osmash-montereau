@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://images.unsplash.com">
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;0,900;1,900&family=Barlow:wght@400;500;600;700&family=Kaushan+Script&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="https://images.unsplash.com/photo-1607013251379-e6eecfffe234?auto=format&fit=crop&w=900&q=70">
   <link rel="stylesheet" href="css/style.css">
   <script type="application/ld+json">
@@ -48,11 +48,8 @@
   <header class="site-header">
     <div class="wrap">
       <a class="logo" href="./" aria-label="O'Smash Montereau, accueil">
-        <img src="assets/favicon.svg" alt="" width="42" height="42">
-        <span>
-          <span class="logo-word">O'<span>Smash</span></span>
-          <span class="logo-city">Montereau</span>
-        </span>
+        <span class="logo-mark" aria-hidden="true">O'Smash</span>
+        <span class="logo-script" aria-hidden="true">Restaurant</span>
       </a>
       <button class="nav-toggle" aria-expanded="false" aria-controls="nav" aria-label="Ouvrir le menu">
         <svg aria-hidden="true"><use href="assets/icons.svg#i-menu"></use></svg>
@@ -60,6 +57,7 @@
       <nav class="nav" id="nav" aria-label="Navigation principale">
         <a href="#le-smash">Le smash</a>
         <a href="#signatures-titre">Signatures</a>
+        <a href="#tiktok">Vidéos</a>
         <a href="#avis">Avis</a>
         <a href="#infos">Infos</a>
         <a class="btn" href="carte.html">
@@ -206,6 +204,13 @@
           <a class="sig sig--c" href="carte.html#burgers"><h3>Monster Smash</h3></a>
           <a class="sig sig--d" href="carte.html#burgers"><h3>Tasty Smash</h3></a>
         </div>
+        <div class="board reveal">
+          <p class="board-badge">Burger du mois <small>New</small></p>
+          <p>Chaque mois, une <strong>recette éphémère</strong> s'invite à l'ardoise, en plus de la carte. Demande celle du moment au comptoir, ou guette-la sur notre TikTok.</p>
+          <a class="btn btn--ghost" href="https://www.tiktok.com/@osmash.restaurant" target="_blank" rel="noopener">
+            <svg aria-hidden="true"><use href="assets/icons.svg#i-tiktok"></use></svg>Voir l'ardoise
+          </a>
+        </div>
       </div>
     </section>
 
@@ -224,6 +229,60 @@
           <small>Menus dès</small>
           <strong>8,75&nbsp;€</strong>
           <a class="btn btn--dark" href="carte.html#burgers">Choisir mon menu</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TIKTOK -->
+    <section class="section tiktok" id="tiktok" aria-labelledby="tiktok-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="kicker"><svg aria-hidden="true"><use href="assets/icons.svg#i-tiktok"></use></svg>@osmash.restaurant</p>
+            <h2 class="display" id="tiktok-title">Ça grésille<br>sur <span class="script">TikTok</span></h2>
+            <p class="lead">La plancha qui fume, le cheddar qui coule, les nouveautés en avant-première. Monte le son.</p>
+          </div>
+          <a class="btn btn--red" href="https://www.tiktok.com/@osmash.restaurant" target="_blank" rel="noopener">
+            <svg aria-hidden="true"><use href="assets/icons.svg#i-tiktok"></use></svg>Nous suivre
+          </a>
+        </div>
+        <div class="tt-grid">
+          <figure class="tt-card reveal">
+            <div class="tt-frame">
+              <button class="tt-play" type="button" data-tiktok="7490171068204813590" aria-label="Lire la vidéo TikTok : Small, Classic ou Monster ?">
+                <img src="https://images.unsplash.com/photo-1530554764233-e79e16c91d08?auto=format&fit=crop&w=600&h=1066&q=65" alt="" loading="lazy" decoding="async">
+                <span class="tt-icon" aria-hidden="true"><svg><use href="assets/icons.svg#i-play"></use></svg></span>
+                <span class="tt-handle"><svg aria-hidden="true"><use href="assets/icons.svg#i-tiktok"></use></svg>osmash.restaurant</span>
+                <span class="tt-title">1, 2 ou 4 steaks&nbsp;?</span>
+                <span class="tt-views">Small, Classic ou Monster : choisis ton camp</span>
+              </button>
+            </div>
+          </figure>
+          <figure class="tt-card reveal">
+            <div class="tt-frame">
+              <button class="tt-play" type="button" data-tiktok="7485096914938039574" aria-label="Lire la vidéo TikTok : Smash burger de dingue">
+                <img src="https://images.unsplash.com/photo-1678110707493-8d05425137ac?auto=format&fit=crop&w=600&h=1066&q=65" alt="" loading="lazy" decoding="async">
+                <span class="tt-icon" aria-hidden="true"><svg><use href="assets/icons.svg#i-play"></use></svg></span>
+                <span class="tt-handle"><svg aria-hidden="true"><use href="assets/icons.svg#i-tiktok"></use></svg>osmash.restaurant</span>
+                <span class="tt-title">Smash burger de dingue&nbsp;!</span>
+                <span class="tt-views">Le montage en direct de la plancha</span>
+              </button>
+            </div>
+          </figure>
+          <figure class="tt-card reveal">
+            <div class="tt-frame">
+              <button class="tt-play" type="button" data-tiktok="7417891075660057889" aria-label="Lire la vidéo TikTok : bienvenue chez O'Smash">
+                <img src="https://images.unsplash.com/photo-1554306297-0c86e837d24b?auto=format&fit=crop&w=600&h=1066&q=65" alt="" loading="lazy" decoding="async">
+                <span class="tt-icon" aria-hidden="true"><svg><use href="assets/icons.svg#i-play"></use></svg></span>
+                <span class="tt-handle"><svg aria-hidden="true"><use href="assets/icons.svg#i-tiktok"></use></svg>osmash.restaurant</span>
+                <span class="tt-title">Bienvenue chez O'Smash</span>
+                <span class="tt-views">Burgers, hot-dogs, tacos : le tour de la maison</span>
+              </button>
+            </div>
+          </figure>
+        </div>
+        <div class="tt-foot">
+          <p>Les vidéos sont lues depuis TikTok : elles ne se chargent (avec les cookies de TikTok) que lorsque tu cliques dessus.</p>
         </div>
       </div>
     </section>
@@ -322,6 +381,10 @@
                     loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
           </div>
         </div>
+        <div class="also reveal">
+          <p><span class="script">Et aussi</span> à Sens : <strong>20 place Victor Hugo, 89100 Sens</strong></p>
+          <a href="https://www.google.com/maps/search/?api=1&query=O'Smash+20+Place+Victor+Hugo+89100+Sens" target="_blank" rel="noopener">Voir sur la carte</a>
+        </div>
       </div>
     </section>
   </main>
@@ -330,13 +393,14 @@
     <div class="wrap">
       <div class="footer-grid">
         <a class="logo" href="./" aria-label="O'Smash Montereau, accueil">
-          <img src="assets/favicon.svg" alt="" width="42" height="42">
-          <span><span class="logo-word" style="color:var(--bone)">O'<span>Smash</span></span><span class="logo-city">Montereau</span></span>
+          <span class="logo-mark" aria-hidden="true">O'Smash</span>
+        <span class="logo-script" aria-hidden="true">Restaurant</span>
         </a>
         <ul class="footer-links">
           <li><a href="carte.html">La carte</a></li>
           <li><a href="#le-smash">Le smash</a></li>
           <li><a href="#infos">Horaires & accès</a></li>
+          <li><a href="#tiktok">Nos vidéos</a></li>
           <li><a href="tel:+33665986487">06 65 98 64 87</a></li>
         </ul>
         <div class="socials">
@@ -346,7 +410,7 @@
       </div>
       <p class="footer-big" aria-hidden="true">Smash<br><span>or nothing.</span></p>
       <div class="footer-legal">
-        <span>© <span data-year>2026</span> O'Smash · 15 rue Jean Jaurès, 77130 Montereau-Fault-Yonne</span>
+        <span>© <span data-year>2026</span> O'Smash · 15 rue Jean Jaurès, 77130 Montereau-Fault-Yonne · Aussi au 20 place Victor Hugo, 89100 Sens</span>
         <span>Photos d'illustration : Unsplash</span>
       </div>
     </div>
